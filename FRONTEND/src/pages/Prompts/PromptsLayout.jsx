@@ -50,7 +50,21 @@ const [showViewerMobile, setShowViewerMobile] = useState(false);
     loadPrompts();
   }, [selectedCategory, selectedTag, search]);
 
-  if (loading) return <div className="p-6">Loading...</div>;
+  if (loading) {
+  return (
+    <div className="h-screen flex flex-col items-center justify-center gap-3 bg-[#f7f8fa]">
+      <div className="text-6xl animate-bounce">😊</div>
+      <p className="text-xl font-semibold text-gray-700">
+        Loading your prompts…
+      </p>
+      <p className="text-sm text-gray-500">
+        Just a second ✨
+      </p>
+    </div>
+  );
+}
+
+
 
   return (
 <div className="h-screen flex flex-col bg-[#f7f8fa] font-poppins overflow-hidden">
